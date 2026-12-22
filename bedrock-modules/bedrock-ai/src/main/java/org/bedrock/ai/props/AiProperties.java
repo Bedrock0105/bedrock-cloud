@@ -71,7 +71,7 @@ public class AiProperties {
     public static class AgentUtils {
 
         /**
-         * FileSystem / Grep / Glob / ListDirectory 共用允许目录；空列表 = 不限制。
+         * FileSystem / Grep / Glob / ListDirectory 共用允许目录；空列表 = {@link Skill#basePath}。
          */
         private List<String> allowedDirectories = List.of();
 

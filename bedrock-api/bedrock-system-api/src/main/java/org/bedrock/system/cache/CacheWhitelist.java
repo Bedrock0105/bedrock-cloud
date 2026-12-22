@@ -29,7 +29,7 @@ public final class CacheWhitelist {
         map.put(CacheConstant.SCOPE_CACHE, "数据权限范围缓存");
         map.put(CacheConstant.ROLE_CACHE, "角色相关缓存");
         map.put(CacheConstant.AI_CACHE, "AI 模块缓存");
-        map.put(CacheConstant.OAUTH_CACHE, "OAuth 认证授权缓存");
+        map.put(CacheConstant.AUTH_CACHE, "Auth 认证授权缓存");
         map.put(CacheCommonConstant.DICT_DETAIL_CACHE_KEY, "字典缓存");
         map.put(CacheCommonConstant.OSS_DETAIL_CACHE_KEY, "OSS 缓存");
         map.put(CacheCommonConstant.PARAM_CONFIG_DETAIL_CACHE_KEY, "参数配置缓存");

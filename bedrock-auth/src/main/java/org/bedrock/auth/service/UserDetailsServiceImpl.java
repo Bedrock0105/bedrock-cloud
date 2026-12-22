@@ -11,10 +11,13 @@ import org.bedrock.common.authentication.exception.UsernameNotFoundException;
 import org.bedrock.common.authentication.model.OauthTokenParams;
 import org.bedrock.common.authentication.service.UserDetailsService;
 import org.bedrock.common.authentication.support.UserDetails;
+import org.bedrock.common.boot.constant.BedrockBootConstant;
 import org.bedrock.common.code.api.R;
 import org.bedrock.common.code.constant.StringPool;
 import org.bedrock.common.code.util.CollectionUtil;
+import org.bedrock.common.code.util.StringUtil;
 import org.bedrock.common.mybatisplus.constant.BedrockDBConstant;
+import org.bedrock.common.tenant.constant.TenantConstant;
 import org.bedrock.system.cache.SystemCache;
 import org.bedrock.system.dto.LoginInfo;
 import org.bedrock.system.entity.Admin;
@@ -22,6 +25,9 @@ import org.bedrock.system.entity.Dept;
 import org.bedrock.system.entity.Role;
 import org.bedrock.system.feign.IAdminClient;
 import org.bedrock.system.vo.TenantDetailVO;
+import org.dromara.anduin.model.AuthCallback;
+import org.dromara.anduin.model.AuthUser;
+import org.slf4j.MDC;
 import org.springframework.lang.NonNull;
 
 import java.util.List;
@@ -88,4 +94,21 @@ public class UserDetailsServiceImpl implements UserDetailsService {
                 data.getParams()
         );
     }
+
+    @Override
+    @NonNull
+    public UserDetails loadUserBySocial(String source, AuthUser authUser, AuthCallback callback) {
+        // 示例：第三方 username 当地账号；租户仍走请求头/MDC（AuthUser 无租户）
+        // 后续可改为按 source + authUser.getUuid() 查绑定再 load
+        String username = authUser.getUsername();
+        if (!StringUtil.hasText(username)) {
+            throw new UsernameNotFoundException();
+        }
+        String tenantId = AuthUtil.getTenantId();
+        if (StringUtil.isBlank(tenantId)) {
+            MDC.put(BedrockBootConstant.CONTENT_LOCAL_KEY_TENANT_ID, TenantConstant.DEFAULT_TENANT_ID);
+        }
+        return loadUserByUsername(username, new OauthTokenParams());
+    }
+
 }

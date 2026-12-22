@@ -46,6 +46,13 @@
         <dependency>
             <groupId>org.springframework.ai</groupId>
             <artifactId>spring-ai-tika-document-reader</artifactId>
+            <!--修改类似问题 Spring AI #372、#234，排除 brotli-dec 依赖 -->
+            <exclusions>
+                <exclusion>
+                    <groupId>org.brotli</groupId>
+                    <artifactId>dec</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <!--MCP-->

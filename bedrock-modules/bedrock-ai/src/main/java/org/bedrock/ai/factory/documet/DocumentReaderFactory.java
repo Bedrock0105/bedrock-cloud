@@ -1,7 +1,6 @@
 package org.bedrock.ai.factory.documet;
 
 import lombok.SneakyThrows;
-import lombok.extern.slf4j.Slf4j;
 import org.bedrock.common.code.util.ResourceUtil;
 import org.springframework.ai.document.Document;
 import org.springframework.core.io.Resource;
@@ -21,7 +20,6 @@ import java.util.Map;
  *
  * @see DocumentReaderBuilder
  */
-@Slf4j
 @Component
 public class DocumentReaderFactory {
 

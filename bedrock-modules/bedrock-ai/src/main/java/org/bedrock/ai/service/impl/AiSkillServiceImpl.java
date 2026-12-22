@@ -301,14 +301,13 @@ public class AiSkillServiceImpl extends BaseServiceImpl<AiSkillMapper, AiSkill>
 
     /**
      * 将 spring-ai-agent-utils 可独立构建的工具注册到 {@link ToolManager}，供会话 tools 勾选。
-     * <p>
-     * 约束来自 {@code bedrock.ai.agent-utils}：{@code allowedDirectories} 空=不限制；
-     * Brave / AutoMemory 仅配置非空时注册。
-     * </p>
      */
     private void registerAgentUtilsTools() {
         AiProperties.AgentUtils agentUtils = aiProperties.getAgentUtils();
         List<String> allowedDirectories = agentUtils.getAllowedDirectories();
+        if (allowedDirectories.isEmpty()){
+            allowedDirectories = List.of(aiProperties.getSkill().getBasePath());
+        }
         List<String> registered = new ArrayList<>();
         FileSystemTools.Builder fileSystemBuilder = FileSystemTools.builder();
         allowedDirectories.forEach(fileSystemBuilder::allowedDirectory);
@@ -327,7 +326,7 @@ public class AiSkillServiceImpl extends BaseServiceImpl<AiSkillMapper, AiSkill>
         ListDirectoryTool.Builder listDirBuilder = ListDirectoryTool.builder();
         allowedDirectories.forEach(listDirBuilder::allowedDirectory);
         registerToolGroup("listDirectory", "目录列表", listDirBuilder.build(), registered);
-        registerToolGroup("todoWrite", "任务清单", TodoWriteTool.builder().build(), registered);
+//        registerToolGroup("todoWrite", "任务清单", TodoWriteTool.builder().build(), registered);
         if (StringUtil.isNotBlank(agentUtils.getMemoriesDir())) {
             registerToolGroup("autoMemory", "持久记忆",
                     AutoMemoryTools.builder().memoriesDir(agentUtils.getMemoriesDir()).build(), registered);
