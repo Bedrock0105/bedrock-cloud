@@ -123,6 +123,26 @@ bedrock:
       error-url:
       # 浏览器对外路径前缀（非 context-path）；网关如 /bedrock-auth，再加 nginx 如 /api/bedrock-auth
       path-prefix: ""
+    # 社交 / 第三方登录（authentication 模块，Anduin）
+    social:
+      enabled: true
+      providers:
+        GITEE:
+          client-id: your-gitee-client-id
+          client-secret: your-gitee-client-secret
+          # SPA hash 路由：# 须写成 %23，否则 IdP 会截断 fragment
+          redirect-uri: http://localhost:5173/%23/auth/social/callback/gitee
+      custom-providers:
+        bedrock:
+          client-id: your-client-id
+          client-secret: your-client-secret
+          redirect-uri: http://localhost:5173/%23/auth/social/callback/bedrock
+          authorize: http://127.0.0.1:8080/bedrock-auth/oauth/authorize
+          access-token: http://127.0.0.1:8080/bedrock-auth/oauth/token
+          user-info: http://127.0.0.1:8080/bedrock-auth/oauth/user-info
+      icons:
+        GITEE: ""
+        bedrock: ""
 
   # ---------- 登录拦截 + 接口权限（security 模块） ----------
   security:
