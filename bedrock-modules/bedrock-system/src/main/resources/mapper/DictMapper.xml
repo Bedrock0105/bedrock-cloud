@@ -49,12 +49,13 @@
         dict_label,
         dict_value,
         tag_type,
+        status,
         (exists(select 1 from bedrock_dict bdh where bdh.parent_id = bedrock_dict.id and bdh.is_deleted = 0)) as
         hasChildren
         from bedrock_dict
         where dict_code = #{dictCode}
         and is_deleted = 0
-        and status = 1
+        and status != 0
         <choose>
             <when test="parentId == null || parentId == 0">
                 and parent_id in (
@@ -62,7 +63,7 @@
                 parent_id = 0
                 and dict_code = #{dictCode}
                 and is_deleted = 0
-                and status = 1
+                and status != 0
                 )
             </when>
             <otherwise>
